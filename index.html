@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GR101EL – Self Learning Skills | Final Exam Practice</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: #f0ebf8;
+    color: #202124;
+    padding: 24px 12px 80px;
+    min-height: 100vh;
+  }
+  .form-wrap { max-width: 760px; margin: 0 auto; }
+
+  /* Header card with purple bar */
+  .header-card {
+    background: #fff;
+    border-radius: 8px;
+    border-top: 10px solid #673ab7;
+    padding: 24px 24px 28px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.08);
+  }
+  .header-card h1 {
+    font-size: 32px;
+    font-weight: 400;
+    color: #202124;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .header-card .subtitle {
+    font-size: 14px;
+    color: #5f6368;
+    margin-bottom: 16px;
+  }
+  .header-card .desc {
+    font-size: 14px;
+    color: #202124;
+    line-height: 1.5;
+    padding-top: 16px;
+    border-top: 1px solid #dadce0;
+  }
+  .required-note {
+    font-size: 12px;
+    color: #d93025;
+    margin-top: 12px;
+  }
+
+  /* Chapter divider */
+  .chapter-card {
+    background: #fff;
+    border-radius: 8px;
+    border-left: 6px solid #673ab7;
+    padding: 18px 24px;
+    margin: 18px 0 12px;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.08);
+  }
+  .chapter-card h2 {
+    font-size: 18px;
+    font-weight: 500;
+    color: #673ab7;
+    margin-bottom: 4px;
+  }
+  .chapter-card .ch-meta {
+    font-size: 13px;
+    color: #5f6368;
+  }
+  .section-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #5f6368;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 24px 6px;
+  }
+
+  /* Question card */
+  .q-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(60,64,67,0.08);
+    transition: box-shadow 0.15s;
+  }
+  .q-card:focus-within {
+    box-shadow: 0 1px 3px rgba(60,64,67,0.16);
+  }
+  .q-text {
+    font-size: 15px;
+    color: #202124;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .q-text .num {
+    font-weight: 500;
+    color: #5f6368;
+    margin-right: 4px;
+  }
+  .q-text .req-star { color: #d93025; margin-left: 2px; }
+
+  .options { display: flex; flex-direction: column; gap: 4px; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #202124;
+    line-height: 1.45;
+    transition: background 0.1s;
+  }
+  .opt-label:hover { background: #f8f4fc; }
+  .opt-label input {
+    margin-top: 2px;
+    accent-color: #673ab7;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .opt-label .opt-letter {
+    color: #5f6368;
+    font-weight: 500;
+    margin-right: 2px;
+  }
+
+  /* Result states */
+  .q-card.correct { border-left: 4px solid #1e8e3e; }
+  .q-card.incorrect { border-left: 4px solid #d93025; }
+  .q-card.unanswered { border-left: 4px solid #f9ab00; }
+
+  .opt-label.correct-opt {
+    background: #e6f4ea;
+    color: #1e8e3e;
+    font-weight: 500;
+  }
+  .opt-label.wrong-pick {
+    background: #fce8e6;
+    color: #d93025;
+    text-decoration: line-through;
+  }
+  .opt-label.correct-opt::after {
+    content: '✓';
+    margin-left: auto;
+    color: #1e8e3e;
+    font-weight: 700;
+  }
+  .opt-label.wrong-pick::after {
+    content: '✗';
+    margin-left: auto;
+    color: #d93025;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .result-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .result-tag.r-correct { background: #e6f4ea; color: #1e8e3e; }
+  .result-tag.r-wrong { background: #fce8e6; color: #d93025; }
+  .result-tag.r-blank { background: #fef7e0; color: #b06000; }
+
+  /* Submit bar */
+  .submit-bar {
+    position: sticky;
+    bottom: 16px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-top: 24px;
+    box-shadow: 0 2px 8px rgba(60,64,67,0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .progress-text { font-size: 13px; color: #5f6368; }
+  .btn {
+    background: #673ab7;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.25px;
+    transition: background 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { background: #5e35b1; box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
+  .btn-secondary {
+    background: #fff;
+    color: #673ab7;
+    border: 1px solid #dadce0;
+  }
+  .btn-secondary:hover { background: #f8f4fc; }
+
+  /* Score panel */
+  .score-panel {
+    background: linear-gradient(135deg, #673ab7 0%, #9c27b0 100%);
+    color: #fff;
+    border-radius: 8px;
+    padding: 32px 24px;
+    margin-bottom: 16px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(60,64,67,0.16);
+  }
+  .score-panel.hidden { display: none; }
+  .score-panel h2 { font-size: 22px; font-weight: 400; margin-bottom: 8px; }
+  .score-big {
+    font-size: 56px;
+    font-weight: 300;
+    line-height: 1;
+    margin: 16px 0 8px;
+  }
+  .score-pct { font-size: 18px; opacity: 0.9; }
+  .score-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .score-breakdown div { background: rgba(255,255,255,0.15); padding: 8px 14px; border-radius: 16px; }
+
+  /* Footer */
+  .form-footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #5f6368;
+    padding: 12px;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px 8px 80px; }
+    .header-card h1 { font-size: 24px; }
+    .q-card, .header-card { padding: 16px; }
+    .score-big { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="form-wrap">
+
+  <div class="header-card">
+    <h1>GR101EL – Self Learning Skills</h1>
+    <p class="subtitle">Final Exam Practice · 8 Chapters · 240 Questions</p>
+    <p class="desc">
+      This practice quiz covers all 8 chapters from the question bank. Each chapter has 15 multiple-choice and 15 true/false questions. Answer all questions, then click <strong>Submit</strong> at the bottom to see your score and review correct answers.
+    </p>
+    <p class="required-note">* Indicates required question</p>
+  </div>
+
+  <div id="score-panel" class="score-panel hidden">
+    <h2>Your Score</h2>
+    <div class="score-big" id="score-big">0 / 240</div>
+    <div class="score-pct" id="score-pct">0%</div>
+    <div class="score-breakdown">
+      <div>✓ Correct: <strong id="s-correct">0</strong></div>
+      <div>✗ Wrong: <strong id="s-wrong">0</strong></div>
+      <div>— Skipped: <strong id="s-blank">0</strong></div>
+    </div>
+  </div>
+
+  <form id="quiz-form" novalidate>
+    <div id="questions-container"></div>
+
+    <div class="submit-bar">
+      <span class="progress-text" id="progress-text">0 of 240 answered</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-secondary" id="reset-btn">Clear form</button>
+        <button type="submit" class="btn" id="submit-btn">Submit</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="form-footer">Practice quiz · auto-graded · all answers from your study material</div>
+</div>
+
+<script>
+const QUIZ_DATA = [{"num": "1", "title": "The Rewards of College", "mcqs": [{"num": 1, "text": "What does the term \"jump-starts\" mean in the sentence: \"This chapter jump-starts your transition\"?", "options": ["To slow down progress", "To provide an initial boost or a strong beginning", "To create confusion", "To end something abruptly"], "correct": 1}, {"num": 2, "text": "What does \"divorced\" mean in the context of John Diaz?", "options": ["Parents who are married", "Parents who are no longer married to each other", "Parents living in different cities", "Parents separated but not legally"], "correct": 1}, {"num": 3, "text": "What does \"headed\" mean in \"He headed to Humboldt State University\"?", "options": ["Decided to stay home", "Went to or moved toward", "Applied for admission", "Planned to leave"], "correct": 1}, {"num": 4, "text": "What does \"sophomore\" refer to?", "options": ["A first-year student", "A second-year student in college", "A high school senior", "A graduate student"], "correct": 1}, {"num": 5, "text": "What does \"close-knit\" describe?", "options": ["Strict and disciplined", "Very supportive and strongly connected", "Relaxed and casual", "Large and competitive"], "correct": 1}, {"num": 6, "text": "What does \"prospects\" mean?", "options": ["Problems or challenges", "Opportunities or chances for success", "Personal skills", "Ambitions"], "correct": 1}, {"num": 7, "text": "What does \"crusading\" mean?", "options": ["Fighting passionately for a cause", "Taking a leisurely approach", "Supporting a local event", "Traveling"], "correct": 0}, {"num": 8, "text": "What does \"glutted market\" refer to?", "options": ["A market with limited demand", "Too many people looking for jobs", "A competitive but balanced market", "A field with no opportunities"], "correct": 1}, {"num": 9, "text": "What does \"low-risk ambitions\" mean?", "options": ["Unrealistic goals", "Simple, realistic goals without big risks", "Goals requiring great effort", "Dreams of extreme wealth"], "correct": 1}, {"num": 10, "text": "What does \"crave\" mean?", "options": ["Avoid or reject", "Strongly desire or want something", "Dislike intensely", "Feel indifferent"], "correct": 1}, {"num": 11, "text": "What does \"stalled\" mean?", "options": ["Advanced quickly", "Delayed or stopped from making progress", "Became more attainable", "Improved over time"], "correct": 1}, {"num": 12, "text": "Why is college considered a deliberate risk?", "options": ["It allows shortcuts", "It requires time, money, and effort for future rewards", "It guarantees immediate wealth", "It eliminates personal growth"], "correct": 1}, {"num": 13, "text": "What resources are at risk when pursuing a college degree?", "options": ["Only time and energy", "Time, money, and yourself", "Family relationships only", "Physical health only"], "correct": 1}, {"num": 14, "text": "What does \"calculated\" mean in \"calculated to produce reward down the line\"?", "options": ["Recklessly pursued", "Carefully planned to achieve a goal", "Randomly decided", "Avoided at all costs"], "correct": 1}, {"num": 15, "text": "What is the main goal of a liberal arts education?", "options": ["Specialize in one field", "Provide a well-rounded education for personal development", "Only vocational training", "Only practical skills"], "correct": 1}], "tfs": [{"num": 1, "text": "Family members often provide emotional and financial support to students.", "correct": true}, {"num": 2, "text": "Conflict management in college means avoiding issues rather than addressing them.", "correct": false}, {"num": 3, "text": "Education is a key factor in achieving stable employment.", "correct": true}, {"num": 4, "text": "Many Western companies hire Eastern workers for managerial roles primarily to reduce costs.", "correct": true}, {"num": 5, "text": "Advances in communication technology have decreased global job competition.", "correct": false}, {"num": 6, "text": "Higher education leads to more consistent employment.", "correct": true}, {"num": 7, "text": "Volunteering in college enhances understanding of course material.", "correct": true}, {"num": 8, "text": "Social skills can be developed through friendships, sports, and engaging with instructors.", "correct": true}, {"num": 9, "text": "A liberal arts education originated in Ancient Greece.", "correct": false}, {"num": 10, "text": "Colleges provide support services for emotional health.", "correct": true}, {"num": 11, "text": "Students are not responsible for defining their academic goals.", "correct": false}, {"num": 12, "text": "Instructors are required to provide a detailed syllabus.", "correct": true}, {"num": 13, "text": "Advisors assist students in mapping out academic plans.", "correct": true}, {"num": 14, "text": "The college administration provides only academic support.", "correct": false}, {"num": 15, "text": "Taking productive risks in college can lead to greater rewards.", "correct": true}]}, {"num": "2", "title": "Everyone Has Responsibilities & Workplace Skills", "mcqs": [{"num": 1, "text": "What is a primary responsibility of an academic advisor?", "options": ["Provide emotional and financial support", "Assess students in mapping out their academic plans", "Teach students in classrooms", "Maintain school infrastructure"], "correct": 1}, {"num": 2, "text": "What does \"knowledge work\" refer to?", "options": ["Manual labor", "Work primarily concerned with information", "Work without education", "Industrial sector work"], "correct": 1}, {"num": 3, "text": "Which of the following is a transferable skill?", "options": ["Operating a specific machine", "Problem-solving", "Memorizing a textbook", "Using only one software"], "correct": 1}, {"num": 4, "text": "Why do many Western companies hire Eastern workers for management roles?", "options": ["To improve quality", "To reduce costs", "To avoid local hires", "To increase diversity"], "correct": 1}, {"num": 5, "text": "What is a key factor in increasing job security?", "options": ["Avoiding risks", "Developing adaptability and critical thinking", "Relying only on academic qualifications", "Waiting for job opportunities"], "correct": 1}, {"num": 6, "text": "What is the unemployment rate example given for June 2009?", "options": ["5.5%", "7.6%", "10.2%", "4.8%"], "correct": 1}, {"num": 7, "text": "What is a \"discouraged worker\"?", "options": ["Someone who works part-time", "Someone who stopped looking for jobs believing none are available", "Someone who is overqualified", "Someone who retired early"], "correct": 1}, {"num": 8, "text": "What do employers report needing most in employees?", "options": ["Technical degrees only", "Transferable skills", "Years of experience", "Specific certifications"], "correct": 1}, {"num": 9, "text": "Which is an example of a transferable skill?", "options": ["Using a cash register", "Teamwork", "Knowing company policy", "Programming in one language"], "correct": 1}, {"num": 10, "text": "According to NACE, what is a top skill employers look for?", "options": ["Perfect attendance", "Verbal communication", "Social media skills", "Typing speed"], "correct": 1}, {"num": 11, "text": "How can students enhance employability during college?", "options": ["Focus only on major coursework", "Start networking and job searching early", "Wait until after graduation", "Avoid taking risks"], "correct": 1}, {"num": 12, "text": "What is one effect of the recession on job hunting?", "options": ["It became easier", "It takes longer and requires more applications", "Salaries increased", "Competition decreased"], "correct": 1}, {"num": 13, "text": "How have job patterns changed from two generations ago?", "options": ["Workers stay in one job for life", "Workers change careers multiple times", "Workers no longer need education", "Workers retire earlier"], "correct": 1}, {"num": 14, "text": "What is a key benefit of a well-rounded education?", "options": ["It limits career options", "It enhances employability alongside your major", "It replaces the need for a major", "It guarantees a job"], "correct": 1}, {"num": 15, "text": "How can productive leisure activities help students?", "options": ["They only provide relaxation", "They enhance teamwork, communication, and problem-solving skills", "They distract from academics", "They are unrelated to jobs"], "correct": 1}], "tfs": [{"num": 1, "text": "Employers seek candidates who demonstrate leadership and motivation.", "correct": true}, {"num": 2, "text": "Students are responsible for completing assignments and projects on time.", "correct": true}, {"num": 3, "text": "Instructors are not required to be available for student consultations.", "correct": false}, {"num": 4, "text": "Advisors help students change majors if needed.", "correct": true}, {"num": 5, "text": "College administration maintains safe and clean school buildings.", "correct": true}, {"num": 6, "text": "Family provides only financial support, not emotional.", "correct": false}, {"num": 7, "text": "Success in college depends solely on individual effort without support.", "correct": false}, {"num": 8, "text": "Conflict should be ignored to avoid disrupting progress.", "correct": false}, {"num": 9, "text": "More education is linked to more consistent employment.", "correct": true}, {"num": 10, "text": "Knowledge work is concerned with manual labor.", "correct": false}, {"num": 11, "text": "Transferable skills apply only to one specific job.", "correct": false}, {"num": 12, "text": "Communication skills are an example of transferable skills.", "correct": true}, {"num": 13, "text": "Adaptability is a transferable skill.", "correct": true}, {"num": 14, "text": "Students should avoid internships to focus on coursework.", "correct": false}, {"num": 15, "text": "The job market today is similar to a generation ago.", "correct": false}]}, {"num": "3", "title": "Thinking Skills & Emotional Intelligence", "mcqs": [{"num": 1, "text": "According to Carol Dweck, how do students with a growth mindset view failure?", "options": ["As proof of low intelligence", "As a reason to give up", "As an opportunity to develop and improve skills", "As unfair"], "correct": 2}, {"num": 2, "text": "Which of the following is NOT one of Sternberg’s three thinking skills?", "options": ["Analytical", "Practical", "Emotional", "Creative"], "correct": 2}, {"num": 3, "text": "What is an example of practical thinking?", "options": ["Analyzing a math problem", "Fixing a flat tire after watching a tutorial", "Writing a research paper", "Memorizing dates"], "correct": 1}, {"num": 4, "text": "What do mirror neurons enable?", "options": ["Suppressing emotions", "Independent emotions", "Sharing emotional experiences between people", "Logical thinking only"], "correct": 2}, {"num": 5, "text": "According to Seligman, how do pessimists view setbacks?", "options": ["Temporary and external", "Permanent, personal, and pervasive", "As challenges", "As learning opportunities"], "correct": 1}, {"num": 6, "text": "What is emotional intelligence (EI)?", "options": ["Suppressing emotions", "Understanding one's own and others' emotions", "Ignoring feelings", "Only social skills"], "correct": 1}, {"num": 7, "text": "According to David Caruso, can emotions and thought be separated?", "options": ["Yes, completely", "No, they are linked", "Only in professional settings", "Only in personal life"], "correct": 1}, {"num": 8, "text": "What did David Levin's KIPP study reveal about success?", "options": ["Test scores alone determine success", "Optimism, persistence, and self-control predict success", "Intelligence is fixed", "College guarantees success"], "correct": 1}, {"num": 9, "text": "According to Seligman, what is disputation?", "options": ["Accepting negative beliefs", "Challenging negative beliefs with evidence", "Avoiding problems", "Blaming others"], "correct": 1}, {"num": 10, "text": "What is an internal locus of control?", "options": ["Motivation driven by external factors", "Motivation driven by mindset and values", "Lack of motivation", "Only financial motivation"], "correct": 1}, {"num": 11, "text": "What is a fixed mindset?", "options": ["Belief that intelligence can grow", "Belief that talent and intelligence are unchangeable", "Love for learning", "Resilience"], "correct": 1}, {"num": 12, "text": "What is a growth mindset?", "options": ["Avoiding challenges", "Belief that intelligence can develop through effort", "Giving up easily", "Relying only on talent"], "correct": 1}, {"num": 13, "text": "According to research, what is the relationship between EI and career success?", "options": ["No connection", "High EI correlates with better workplace performance", "EI is only useful personally", "Technical skills matter more"], "correct": 1}, {"num": 14, "text": "What is the ABC model in Seligman’s theory?", "options": ["Always Be Confident", "Adversity, Beliefs, Consequences", "Action, Behavior, Control", "Attitude, Balance, Creativity"], "correct": 1}, {"num": 15, "text": "What is one method to build optimism?", "options": ["Ignoring negative events", "Using disputation to challenge negative beliefs", "Accepting failure as inevitable", "Focusing only on external rewards"], "correct": 1}], "tfs": [{"num": 1, "text": "Analytical thinking involves generating new ideas.", "correct": false}, {"num": 2, "text": "Practical thinking is primarily about solving theoretical problems.", "correct": false}, {"num": 3, "text": "Emotional intelligence is essential for communication and relationships.", "correct": true}, {"num": 4, "text": "Mirror neurons allow shared emotional experiences.", "correct": true}, {"num": 5, "text": "Optimism cannot be learned.", "correct": false}, {"num": 6, "text": "A pessimistic worldview sees bad things as temporary.", "correct": false}, {"num": 7, "text": "An optimistic worldview sees bad things as specific, not pervasive.", "correct": true}, {"num": 8, "text": "Growth mindset creates love for learning and resilience.", "correct": true}, {"num": 9, "text": "Fixed mindset encourages taking productive risks.", "correct": false}, {"num": 10, "text": "Mindsets cannot be changed.", "correct": false}, {"num": 11, "text": "Successful intelligence combines analytical, creative, and practical thinking.", "correct": true}, {"num": 12, "text": "Emotion and thought are separate in the brain.", "correct": false}, {"num": 13, "text": "Self-control is a characteristic connected to success.", "correct": true}, {"num": 14, "text": "Learned optimism can improve persistence.", "correct": true}, {"num": 15, "text": "Internal locus of control leads to less success than external.", "correct": false}]}, {"num": "4", "title": "Values, Goals, Self-Esteem & Prioritization", "mcqs": [{"num": 1, "text": "What is a trade-off?", "options": ["Getting everything you want", "Choosing one option and giving up another", "Avoiding decisions", "A guaranteed reward"], "correct": 1}, {"num": 2, "text": "What does SMART goals stand for?", "options": ["Simple, Meaningful, Accurate, Realistic, Timely", "Specific, Measurable, Achievable, Realistic, Time-framed", "Short, Manageable, Active, Relevant, Tested", "None"], "correct": 1}, {"num": 3, "text": "What is a Priority 1 task?", "options": ["Leisure activity", "High-importance, time-sensitive task", "Flexible studying", "Calling a friend"], "correct": 1}, {"num": 4, "text": "What builds self-esteem according to the text?", "options": ["Waiting for confidence", "Taking responsible action", "Avoiding challenges", "Praise only"], "correct": 1}, {"num": 5, "text": "What is a long-term goal?", "options": ["A goal for today", "Rewards you seek in life like a degree or career", "A daily task", "A hobby"], "correct": 1}, {"num": 6, "text": "How should long-term goals be achieved?", "options": ["All at once", "By breaking them into smaller steps", "Without planning", "By luck"], "correct": 1}, {"num": 7, "text": "What is an example of a short-term goal?", "options": ["Becoming a doctor", "Joining a study group this week", "Retiring wealthy", "Buying a house"], "correct": 1}, {"num": 8, "text": "What is decision fatigue?", "options": ["Making decisions easily", "Making numerous decisions depletes judgment and willpower", "Being decisive", "Avoiding choices"], "correct": 1}, {"num": 9, "text": "How can decision fatigue be avoided?", "options": ["Make more decisions", "Establish habits and routines", "Sleep less", "Multitask"], "correct": 1}, {"num": 10, "text": "What is an example of a productive risk in college?", "options": ["Guessing on exams", "Preparing for tests honestly instead of cheating", "Skipping class", "Ignoring feedback"], "correct": 1}, {"num": 11, "text": "What is a \"helicopter parent\"?", "options": ["A parent who travels often", "A parent who constantly monitors and hovers over their child", "A parent who is absent", "A parent who encourages independence"], "correct": 1}, {"num": 12, "text": "What is a \"Velcro parent\"?", "options": ["A parent who is distant", "A parent who constantly calls, texts, or emails", "A parent who works overseas", "A parent who avoids contact"], "correct": 1}, {"num": 13, "text": "What can overparenting cause?", "options": ["Greater independence", "Hindered ability to function independently", "Higher confidence", "Better problem-solving"], "correct": 1}, {"num": 14, "text": "What is self-sufficiency in college?", "options": ["Depending entirely on parents", "Advocating for yourself and building independence", "Avoiding all help", "Ignoring responsibilities"], "correct": 1}, {"num": 15, "text": "What should you do when facing challenges in college?", "options": ["Give up", "Be your own first line of defense, then seek help if needed", "Blame others", "Wait for someone to solve it"], "correct": 1}], "tfs": [{"num": 1, "text": "Values influence the choices people make in life.", "correct": true}, {"num": 2, "text": "Self-esteem comes only from praise.", "correct": false}, {"num": 3, "text": "Short-term goals can range from hours to months.", "correct": true}, {"num": 4, "text": "SMART goals should be vague and general.", "correct": false}, {"num": 5, "text": "To-do lists help organize tasks and track progress.", "correct": true}, {"num": 6, "text": "Skipping class reduces stress.", "correct": false}, {"num": 7, "text": "Using a syllabus helps you stay ahead of deadlines.", "correct": true}, {"num": 8, "text": "Decision fatigue only affects leaders.", "correct": false}, {"num": 9, "text": "Productive risks have no rewards.", "correct": false}, {"num": 10, "text": "Asking questions in class is a productive risk.", "correct": true}, {"num": 11, "text": "Prioritizing tasks helps manage time effectively.", "correct": true}, {"num": 12, "text": "You should study similar subjects back-to-back.", "correct": false}, {"num": 13, "text": "Breaking large goals into smaller steps increases success.", "correct": true}, {"num": 14, "text": "Self-esteem is needed before taking action.", "correct": false}, {"num": 15, "text": "Celebrating success after a goal reinforces motivation.", "correct": true}]}, {"num": "5", "title": "Learning Preferences & Personality Spectrum", "mcqs": [{"num": 1, "text": "What is the “Rubber Band Analogy”?", "options": ["Intelligence is fixed", "Effort can stretch potential", "Learning is painful", "Only natural talent matters"], "correct": 1}, {"num": 2, "text": "Which intelligence involves using the body skillfully?", "options": ["Verbal-Linguistic", "Bodily-Kinesthetic", "Logical-Mathematical", "Interpersonal"], "correct": 1}, {"num": 3, "text": "What does the VAK/VARK model assess?", "options": ["Personality traits", "Learning preferences (Visual, Auditory, Read/Write, Kinesthetic)", "IQ", "Career suitability"], "correct": 1}, {"num": 4, "text": "Which personality type prefers nontraditional, hands-on learning?", "options": ["Thinker", "Organizer", "Giver", "Adventurer"], "correct": 3}, {"num": 5, "text": "What is a sign of a possible learning disability?", "options": ["Being a slow reader all the time", "Difficulty following multi-step directions", "Preferring group study", "Liking visual aids"], "correct": 1}, {"num": 6, "text": "How did Howard Gardner challenge traditional views on intelligence?", "options": ["By supporting only IQ tests", "By proposing multiple types of intelligence beyond logical and linguistic", "By claiming intelligence is fixed", "By ignoring creativity"], "correct": 1}, {"num": 7, "text": "Which is NOT a type of intelligence identified by Gardner?", "options": ["Verbal-Linguistic", "Logical-Mathematical", "Musical-Rhythmic", "Mechanical-Kinesthetic"], "correct": 3}, {"num": 8, "text": "What is interpersonal intelligence?", "options": ["Writing and storytelling", "Solving math equations", "Working effectively in group discussions", "Learning through hands-on activities"], "correct": 2}, {"num": 9, "text": "What is intrapersonal intelligence?", "options": ["Studying in groups", "Reflecting on personal meaning of information", "Physical movement", "Visual diagrams"], "correct": 1}, {"num": 10, "text": "What is the Personality Spectrum based on?", "options": ["IQ tests", "Myers-Briggs Type Indicator (MBTI)", "SAT scores", "Grade point average"], "correct": 1}, {"num": 11, "text": "Which personality type prefers logical charts and outlines?", "options": ["Thinker", "Adventurer", "Giver", "Organizer"], "correct": 0}, {"num": 12, "text": "Which personality type uses a planner and organizes material?", "options": ["Thinker", "Organizer", "Giver", "Adventurer"], "correct": 1}, {"num": 13, "text": "Which personality type studies with others and seeks to help people?", "options": ["Thinker", "Organizer", "Giver", "Adventurer"], "correct": 2}, {"num": 14, "text": "What is a learning disability according to NCLD?", "options": ["Lack of effort", "A neurological disorder that interferes with processing information", "Low IQ", "Poor teaching"], "correct": 1}, {"num": 15, "text": "What is a \"think link\" (mind map) used for?", "options": ["Writing essays", "Visually representing relationships between ideas", "Memorizing facts", "Avoiding notes"], "correct": 1}], "tfs": [{"num": 1, "text": "Learning preferences can change over time.", "correct": true}, {"num": 2, "text": "Assessments have right and wrong answers.", "correct": false}, {"num": 3, "text": "Interpersonal learners prefer studying alone.", "correct": false}, {"num": 4, "text": "Labels from others cannot limit potential.", "correct": false}, {"num": 5, "text": "Self-knowledge helps in choosing better study strategies.", "correct": true}, {"num": 6, "text": "Gardner identified exactly three types of intelligence.", "correct": false}, {"num": 7, "text": "Visual-spatial intelligence involves charts and maps.", "correct": true}, {"num": 8, "text": "Naturalistic intelligence involves categorizing information.", "correct": true}, {"num": 9, "text": "The Personality Spectrum has four types: Thinker, Organizer, Giver, Adventurer.", "correct": true}, {"num": 10, "text": "Learning disabilities are the same as ADD/ADHD.", "correct": false}, {"num": 11, "text": "Learning disabilities are often hereditary.", "correct": true}, {"num": 12, "text": "Students should ignore learning preferences when studying.", "correct": false}, {"num": 13, "text": "A self-portrait (think link) helps with career exploration.", "correct": true}, {"num": 14, "text": "Traditional IQ tests measure all types of intelligence.", "correct": false}, {"num": 15, "text": "Kinesthetic learners benefit from moving while studying.", "correct": true}]}, {"num": "6", "title": "Reading, Research & Writing", "mcqs": [{"num": 1, "text": "What does SQ3R stand for?", "options": ["Summarize, Question, Read, Reflect, Recite", "Survey, Question, Read, Recite, Review", "Study, Query, Recall, Relate, Revise", "Scan, Quote, Recite, Review, Reflect"], "correct": 1}, {"num": 2, "text": "What is the purpose of surveying before reading?", "options": ["To memorize everything", "To identify key ideas before deep reading", "To skip difficult parts", "To avoid taking notes"], "correct": 1}, {"num": 3, "text": "According to Bloom’s Taxonomy, which level is highest?", "options": ["Remember", "Understand", "Evaluate", "Create"], "correct": 3}, {"num": 4, "text": "What should you do when you freeze during an essay test?", "options": ["Wait until you feel ready", "Start writing even if imperfect", "Leave the test", "Copy from a neighbor"], "correct": 1}, {"num": 5, "text": "What is annotation?", "options": ["Ignoring the text", "Writing directly on the text to improve memory", "Only highlighting without notes", "Reading out loud"], "correct": 1}, {"num": 6, "text": "Why should you review notes within 24 hours?", "options": ["To waste time", "To strengthen neural pathways and improve memory", "To rewrite everything", "To avoid studying later"], "correct": 1}, {"num": 7, "text": "What is the first step in SQ3R?", "options": ["Read", "Survey", "Recite", "Review"], "correct": 1}, {"num": 8, "text": "What is an example of a question using Bloom's \"Apply\" level?", "options": ["What is classical conditioning?", "How could classical conditioning be used in advertising?", "How valid is Pavlov’s experiment?", "Design an experiment"], "correct": 1}, {"num": 9, "text": "What is a neutral stimulus in classical conditioning?", "options": ["Food", "A bell before conditioning", "Salivation", "Pain"], "correct": 1}, {"num": 10, "text": "What is an unconditioned response?", "options": ["Learned behavior", "Natural reaction like salivation to food", "A bell sound", "A punishment"], "correct": 1}, {"num": 11, "text": "What should you do before reading a passage for a test?", "options": ["Read the passage twice", "Read the questions first", "Skip the passage", "Guess answers"], "correct": 1}, {"num": 12, "text": "What is a \"gloss\" or glossary useful for?", "options": ["Ignoring terms", "Understanding key vocabulary", "Writing essays", "Avoiding reading"], "correct": 1}, {"num": 13, "text": "Why should you manage distractions while reading?", "options": ["To increase stress", "To improve focus and efficiency", "To multitask", "To waste time"], "correct": 1}, {"num": 14, "text": "What is an example of an external distraction?", "options": ["Hunger", "Noise from a TV", "Tiredness", "Boredom"], "correct": 1}, {"num": 15, "text": "What is the purpose of reciting in SQ3R?", "options": ["To skip reading", "To say information out loud in your own words", "To avoid memorizing", "To write long notes"], "correct": 1}], "tfs": [{"num": 1, "text": "Reading is a one-way communication from author to reader.", "correct": false}, {"num": 2, "text": "You should review notes within 24 hours for better memory.", "correct": true}, {"num": 3, "text": "Highlighting alone is a complete study strategy.", "correct": false}, {"num": 4, "text": "Bloom’s Taxonomy helps move from basic recall to creating.", "correct": true}, {"num": 5, "text": "Cramming is the most effective study method.", "correct": false}, {"num": 6, "text": "SQ3R stands for Survey, Question, Read, Recite, Review.", "correct": true}, {"num": 7, "text": "Surveying is a waste of time before reading.", "correct": false}, {"num": 8, "text": "Annotating text improves memory.", "correct": true}, {"num": 9, "text": "You should avoid writing in rented textbooks.", "correct": true}, {"num": 10, "text": "Classical conditioning involves learning through association.", "correct": true}, {"num": 11, "text": "The conditioned response is natural, not learned.", "correct": false}, {"num": 12, "text": "Asking questions before reading prepares your brain to recognize key ideas.", "correct": true}, {"num": 13, "text": "Bloom’s \"Remember\" level is higher than \"Create\".", "correct": false}, {"num": 14, "text": "Distractions have no effect on reading comprehension.", "correct": false}, {"num": 15, "text": "Reading with a purpose improves retention.", "correct": true}]}, {"num": "7", "title": "Note-Taking, Memory & Studying", "mcqs": [{"num": 1, "text": "What is the Cornell Note-Taking System best for?", "options": ["Visual mind maps", "Organizing notes with cues and summaries", "Memorizing word-for-word", "Avoiding review"], "correct": 1}, {"num": 2, "text": "What is chunking?", "options": ["Studying all at once", "Breaking large information into smaller groups", "Avoiding difficult topics", "Reading without notes"], "correct": 1}, {"num": 3, "text": "Why should you study the middle of material extra hard?", "options": ["It’s easiest", "It’s often forgotten", "It’s least important", "It appears first on tests"], "correct": 1}, {"num": 4, "text": "What is a master note set?", "options": ["All class notes without changes", "Combined and condensed notes from class and readings", "A single textbook page", "A list of grades"], "correct": 1}, {"num": 5, "text": "How often should you review notes ideally?", "options": ["Only before exams", "Every 1–2 weeks", "Once per semester", "Never"], "correct": 1}, {"num": 6, "text": "What is the 24-hour rule?", "options": ["Study for 24 hours straight", "Review notes within 24 hours of class", "Wait 24 hours before studying", "Sleep 24 hours before a test"], "correct": 1}, {"num": 7, "text": "What is an outline method?", "options": ["Random notes", "Structured hierarchy showing main ideas and details", "Mind maps only", "No structure"], "correct": 1}, {"num": 8, "text": "What is a think link (mind map)?", "options": ["Linear notes", "Visual representation connecting ideas with shapes and lines", "A type of quiz", "A calendar"], "correct": 1}, {"num": 9, "text": "How should you use flashcards effectively?", "options": ["Memorize in order only", "Shuffle and test both directions", "Make them the night before", "Never review them"], "correct": 1}, {"num": 10, "text": "What is a keyword strategy?", "options": ["Writing long paragraphs", "Using a word or image to trigger memory", "Ignoring main ideas", "Avoiding index cards"], "correct": 1}, {"num": 11, "text": "What is an audio strategy for studying?", "options": ["Silence", "Recording questions with pauses for answers", "Watching videos only", "No listening"], "correct": 1}, {"num": 12, "text": "How should kinesthetic learners study?", "options": ["Sit still and read", "Recite notes while walking or standing", "Only listen to lectures", "Avoid movement"], "correct": 1}, {"num": 13, "text": "What is a study sheet?", "options": ["A full textbook", "A one-page summary for each topic", "A list of grades", "A syllabus"], "correct": 1}, {"num": 14, "text": "What should you do before studying difficult material?", "options": ["Leave it for last", "Study hardest topics first when you have energy", "Avoid it completely", "Cram it all at once"], "correct": 1}, {"num": 15, "text": "What is the benefit of teaching someone else the material?", "options": ["It wastes time", "It reinforces your own learning", "It confuses you", "It lowers memory"], "correct": 1}], "tfs": [{"num": 1, "text": "Flashcards should be shuffled to avoid order memorization.", "correct": true}, {"num": 2, "text": "Studying similar subjects back-to-back is ideal.", "correct": false}, {"num": 3, "text": "Writing information down helps memory.", "correct": true}, {"num": 4, "text": "You should only study alone.", "correct": false}, {"num": 5, "text": "Practice tests simulate real exam conditions.", "correct": true}, {"num": 6, "text": "The Cornell system divides the page into two sections.", "correct": false}, {"num": 7, "text": "A think link is also called a mind map.", "correct": true}, {"num": 8, "text": "You should avoid reviewing notes until exam week.", "correct": false}, {"num": 9, "text": "Chunking improves memory.", "correct": true}, {"num": 10, "text": "The middle of study material is remembered best.", "correct": false}, {"num": 11, "text": "Reciting out loud helps retention.", "correct": true}, {"num": 12, "text": "Audio flashcards are useful for auditory learners.", "correct": true}, {"num": 13, "text": "Master note sets combine class and reading notes.", "correct": true}, {"num": 14, "text": "You should study easy topics first, then hard ones.", "correct": false}, {"num": 15, "text": "Teaching others does not improve your own understanding.", "correct": false}]}, {"num": "8", "title": "Test Taking", "mcqs": [{"num": 1, "text": "What is the #1 strategy for objective tests?", "options": ["Guessing", "Knowing the material", "Using tricks", "Skipping hard questions"], "correct": 1}, {"num": 2, "text": "What should you do before an essay test?", "options": ["Start writing immediately", "Plan with an outline or idea map", "Leave early", "Ignore action verbs"], "correct": 1}, {"num": 3, "text": "What is a sign of test anxiety?", "options": ["High energy", "Mental blocks or going blank", "Clear thinking", "Relaxed muscles"], "correct": 1}, {"num": 4, "text": "What should you do after receiving a low grade?", "options": ["Ignore feedback", "Analyze mistakes and redo missed questions", "Blame the instructor", "Stop studying"], "correct": 1}, {"num": 5, "text": "What is academic integrity?", "options": ["Doing whatever it takes to pass", "Honesty, trust, fairness, respect, responsibility", "Only avoiding plagiarism", "Copying from friends"], "correct": 1}, {"num": 6, "text": "What is cramming?", "options": ["Regular study over time", "Last-minute, intense study", "Group study", "Taking breaks"], "correct": 1}, {"num": 7, "text": "What should you do if you freeze during a test?", "options": ["Sit and panic", "Start writing on page two, then go back", "Leave the room", "Look at others’ papers"], "correct": 1}, {"num": 8, "text": "What is a qualifier like \"always\" likely to do in a true/false question?", "options": ["Make it true", "Often make it false", "Have no effect", "Make it easier"], "correct": 1}, {"num": 9, "text": "What should you do before a final exam?", "options": ["Pull an all-nighter", "Get enough sleep", "Skip review sessions", "Avoid planning"], "correct": 1}, {"num": 10, "text": "What is an action verb in an essay question?", "options": ["The, a, an", "Analyze, compare, describe", "And, or, but", "Very, really"], "correct": 1}, {"num": 11, "text": "How should you approach matching questions?", "options": ["Start with the shortest column", "Start with the column that has longer entries", "Guess randomly", "Skip them"], "correct": 1}, {"num": 12, "text": "What is a fill-in-the-blank strategy?", "options": ["Leave blank if unsure", "Read sentence with your answer in place and check grammar/logic", "Ignore word length", "Never guess"], "correct": 1}, {"num": 13, "text": "What is a practice test good for?", "options": ["Wasting time", "Simulating real test conditions and identifying gaps", "Replacing studying", "Avoiding notes"], "correct": 1}, {"num": 14, "text": "What is one cause of test anxiety?", "options": ["Overpreparation", "Lack of preparation or fear of the situation", "Too much sleep", "Confidence"], "correct": 1}, {"num": 15, "text": "How can you reduce test anxiety physically?", "options": ["Drink caffeine", "Sit with feet flat, pull up on chair for 5 seconds, relax", "Skip meals", "Avoid sleep"], "correct": 1}], "tfs": [{"num": 1, "text": "Cramming is ideal for long-term learning.", "correct": false}, {"num": 2, "text": "Writing about your stress before a test can reduce anxiety.", "correct": true}, {"num": 3, "text": "Open-book tests are always easier.", "correct": false}, {"num": 4, "text": "Sleep improves memory and test performance.", "correct": true}, {"num": 5, "text": "Cheating may lead to expulsion.", "correct": true}, {"num": 6, "text": "You should read all directions carefully before starting.", "correct": true}, {"num": 7, "text": "Answer easy questions first, then difficult ones.", "correct": true}, {"num": 8, "text": "In true/false, absolute qualifiers like \"always\" often make the statement true.", "correct": false}, {"num": 9, "text": "For essay questions, you should plan before writing.", "correct": true}, {"num": 10, "text": "Neat handwriting does not affect grades.", "correct": false}, {"num": 11, "text": "Review sessions are helpful for finals.", "correct": true}, {"num": 12, "text": "A low grade means you cannot succeed.", "correct": false}, {"num": 13, "text": "Academic integrity includes responsibility and fairness.", "correct": true}, {"num": 14, "text": "You should avoid asking instructors about test content.", "correct": false}, {"num": 15, "text": "Prioritizing study time based on test value is a good strategy.", "correct": true}]}];
+
+const container = document.getElementById('questions-container');
+const form = document.getElementById('quiz-form');
+const submitBtn = document.getElementById('submit-btn');
+const resetBtn = document.getElementById('reset-btn');
+const progressText = document.getElementById('progress-text');
+const scorePanel = document.getElementById('score-panel');
+
+let totalQuestions = 0;
+let submitted = false;
+
+// Render quiz
+function renderQuiz() {
+  let qIndex = 0;
+  let html = '';
+
+  QUIZ_DATA.forEach(ch => {
+    html += `<div class="chapter-card">
+      <h2>Chapter ${ch.num} – ${escapeHtml(ch.title)}</h2>
+      <div class="ch-meta">${ch.mcqs.length} multiple choice · ${ch.tfs.length} true/false</div>
+    </div>`;
+
+    html += `<div class="section-label">Multiple Choice</div>`;
+    ch.mcqs.forEach(q => {
+      qIndex++;
+      const qid = `q${qIndex}`;
+      const dataAttrs = `data-qid="${qid}" data-correct="${q.correct}" data-type="mcq"`;
+      let optsHtml = '';
+      q.options.forEach((opt, i) => {
+        const letter = String.fromCharCode(97 + i);
+        optsHtml += `
+          <label class="opt-label" data-opt-idx="${i}">
+            <input type="radio" name="${qid}" value="${i}" required>
+            <span><span class="opt-letter">${letter})</span> ${escapeHtml(opt)}</span>
+          </label>`;
+      });
+      html += `<div class="q-card" ${dataAttrs}>
+        <div class="q-text"><span class="num">${qIndex}.</span>${escapeHtml(q.text)}<span class="req-star">*</span></div>
+        <div class="options">${optsHtml}</div>
+      </div>`;
+    });
+
+    html += `<div class="section-label">True / False</div>`;
+    ch.tfs.forEach(q => {
+      qIndex++;
+      const qid = `q${qIndex}`;
+      const correctVal = q.correct ? 'true' : 'false';
+      const dataAttrs = `data-qid="${qid}" data-correct="${correctVal}" data-type="tf"`;
+      html += `<div class="q-card" ${dataAttrs}>
+        <div class="q-text"><span class="num">${qIndex}.</span>${escapeHtml(q.text)}<span class="req-star">*</span></div>
+        <div class="options">
+          <label class="opt-label" data-opt-val="true">
+            <input type="radio" name="${qid}" value="true" required>
+            <span>True</span>
+          </label>
+          <label class="opt-label" data-opt-val="false">
+            <input type="radio" name="${qid}" value="false" required>
+            <span>False</span>
+          </label>
+        </div>
+      </div>`;
+    });
+  });
+
+  totalQuestions = qIndex;
+  container.innerHTML = html;
+  updateProgress();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function updateProgress() {
+  const answered = form.querySelectorAll('input[type=radio]:checked').length;
+  progressText.textContent = `${answered} of ${totalQuestions} answered`;
+}
+
+form.addEventListener('change', updateProgress);
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (submitted) return;
+  gradeQuiz();
+});
+
+function gradeQuiz() {
+  let correct = 0, wrong = 0, blank = 0;
+  const cards = container.querySelectorAll('.q-card');
+
+  cards.forEach(card => {
+    const qid = card.dataset.qid;
+    const type = card.dataset.type;
+    const correctVal = card.dataset.correct;
+    const picked = form.querySelector(`input[name="${qid}"]:checked`);
+    const labels = card.querySelectorAll('.opt-label');
+
+    // Lock all inputs
+    card.querySelectorAll('input[type=radio]').forEach(r => r.disabled = true);
+
+    if (!picked) {
+      blank++;
+      card.classList.add('unanswered');
+      // Highlight correct one
+      labels.forEach(l => {
+        const matches = type === 'mcq'
+          ? l.dataset.optIdx === correctVal
+          : l.dataset.optVal === correctVal;
+        if (matches) l.classList.add('correct-opt');
+      });
+      const tag = document.createElement('span');
+      tag.className = 'result-tag r-blank';
+      tag.textContent = 'Skipped';
+      card.appendChild(tag);
+      return;
+    }
+
+    const pickedVal = picked.value;
+    const isCorrect = pickedVal === correctVal;
+
+    labels.forEach(l => {
+      const valMatch = type === 'mcq'
+        ? l.dataset.optIdx === correctVal
+        : l.dataset.optVal === correctVal;
+      const pickedMatch = type === 'mcq'
+        ? l.dataset.optIdx === pickedVal
+        : l.dataset.optVal === pickedVal;
+
+      if (valMatch) l.classList.add('correct-opt');
+      if (pickedMatch && !isCorrect) l.classList.add('wrong-pick');
+    });
+
+    const tag = document.createElement('span');
+    tag.className = 'result-tag ' + (isCorrect ? 'r-correct' : 'r-wrong');
+    tag.textContent = isCorrect ? '✓ Correct' : '✗ Incorrect';
+    card.appendChild(tag);
+
+    if (isCorrect) {
+      correct++;
+      card.classList.add('correct');
+    } else {
+      wrong++;
+      card.classList.add('incorrect');
+    }
+  });
+
+  // Show score
+  document.getElementById('score-big').textContent = `${correct} / ${totalQuestions}`;
+  const pct = ((correct / totalQuestions) * 100).toFixed(1);
+  document.getElementById('score-pct').textContent = `${pct}%`;
+  document.getElementById('s-correct').textContent = correct;
+  document.getElementById('s-wrong').textContent = wrong;
+  document.getElementById('s-blank').textContent = blank;
+  scorePanel.classList.remove('hidden');
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitted';
+  submitted = true;
+
+  // Scroll to top to see score
+  scorePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+resetBtn.addEventListener('click', () => {
+  if (submitted && !confirm('Reset the form and start over?')) return;
+  if (!submitted && !confirm('Clear all your answers?')) return;
+  location.reload();
+});
+
+renderQuiz();
+</script>
+</body>
+</html>
